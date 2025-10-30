@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Clases</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Style_Clases.css">
+ 
+</head>
+<body>
+
+  <header>Portafolio</header>
+
+  <!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>clases</title>
+  <link rel="stylesheet" href="Styles/Style_Clases.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <header>
+    <div class="menu-toggle" onclick="toggleMenu()">
+ 
+  
+  <section class="Clases">
+    <button id="prev-slider" class="slider-btn nav-btn"><i class="fas fa-chevron-left"></i></button>
+    <img id="slider-img" src="Resorces/C.jpg" alt="Galería" />
+    <button id="toggle-slider" class="slider-btn pause-btn">⏸ Detener</button>
+    <button id="next-slider" class="slider-btn nav-btn"><i class="fas fa-chevron-right"></i></button>
+  </section>
+
+  <script>
+  function toggleMenu() {
+    document.getElementById('nav').classList.toggle('active');
+  }
+
+  // Slider automático con animación de zoom y slide y botones de pausa, adelantar y regresar
+  const imagenes = [
+    "Resorces/C.jpg",
+    "Resorces/M.jpg",
+    "Resorces/N.jpg",
+    "Resorces/O.jpg",
+    "Resorces/L.jpg",
+    "Resorces/A.jpg",
+    "Resorces/B.jpg",
+    "Resorces/K.jpg",
+    "Resorces/J.jpg",
+    "Resorces/I.jpg",
+    "Resorces/G.jpg",
+    "Resorces/F.jpg",
+    "Resorces/E.jpg",
+    "Resorces/D.jpg",
+    "Resorces/O.jpg",
+    "Resorces/P.jpg",
+  ];
+  let idx = 0;
+  const sliderImg = document.getElementById('slider-img');
+  const toggleBtn = document.getElementById('toggle-slider');
+  const prevBtn = document.getElementById('prev-slider');
+  const nextBtn = document.getElementById('next-slider');
+  let running = true;
+  let interval = setInterval(changeImg, 3000);
+
+  function showImg(newIdx, anim = true) {
+    sliderImg.classList.remove('anim-in');
+    sliderImg.classList.add('anim-out');
+    setTimeout(() => {
+      idx = (newIdx + imagenes.length) % imagenes.length;
+      sliderImg.src = imagenes[idx];
+      sliderImg.classList.remove('anim-out');
+      if (anim) sliderImg.classList.add('anim-in');
+    }, 500);
+  }
+
+  function changeImg() {
+    showImg(idx + 1);
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    if (running) {
+      clearInterval(interval);
+      toggleBtn.textContent = '▶ Reanudar';
+    } else {
+      interval = setInterval(changeImg, 3000);
+      toggleBtn.textContent = '⏸ Detener';
+    }
+    running = !running;
+  });
+
+  prevBtn.addEventListener('click', () => {
+    showImg(idx - 1);
+    if (running) {
+      clearInterval(interval);
+      interval = setInterval(changeImg, 3000);
+    }
+  });
+
+  nextBtn.addEventListener('click', () => {
+    showImg(idx + 1);
+    if (running) {
+      clearInterval(interval);
+      interval = setInterval(changeImg, 3000);
+    }
+  });
+  </script>
+
+ <footer>
+    Derechos de autor reservado Daniel Alejandro Lemus Sandoval 02025
+  </footer>
+
+</body>
+</html>
